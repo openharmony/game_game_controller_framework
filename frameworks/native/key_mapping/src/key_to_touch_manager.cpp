@@ -433,7 +433,7 @@ void KeyToTouchManager::AddMappedKeysFromContext(const std::shared_ptr<InputToTo
 }
 
 void KeyToTouchManager::AddToMappedKeys(const DeviceTypeEnum &deviceType,
-                                         const std::unordered_map<int32_t, KeyToTouchMappingInfo> &keyMap)
+                                        const std::unordered_map<int32_t, KeyToTouchMappingInfo> &keyMap)
 {
     for (const auto &pair: keyMap) {
         AddToMappedKeys(deviceType, pair.first);
@@ -441,7 +441,7 @@ void KeyToTouchManager::AddToMappedKeys(const DeviceTypeEnum &deviceType,
 }
 
 void KeyToTouchManager::AddToMappedKeys(const DeviceTypeEnum &deviceType,
-                                         const int32_t &keyCode)
+                                        const int32_t &keyCode)
 {
     if (allMappedKeys_.find(keyCode) == allMappedKeys_.end()) {
         std::unordered_set<DeviceTypeEnum> deviceTypeSet;
