@@ -15,7 +15,7 @@
  */
 
 #include "device_event_callback.h"
-#include "multi_modal_input_monitor.h"
+#include "multi_modal_device_listener.h"
 #include "gamecontroller_log.h"
 #include "multi_modal_input_mgt_service.h"
 
@@ -48,7 +48,7 @@ void DeviceEventCallback::RegisterGameDeviceEventCallback(const ApiTypeEnum apiT
         }
         deviceEventCallback_ = callback;
 
-        DelayedSingleton<MultiModalInputMonitor>::GetInstance()->RegisterMonitorByUser();
+        DelayedSingleton<MultiModalDeviceListener>::GetInstance()->RegisterDevListenerByUser();
     }
 
     if (isCallQueryDevice) {
@@ -69,7 +69,7 @@ void DeviceEventCallback::UnRegisterGameDeviceEventCallback(const ApiTypeEnum ap
     HILOGI("[DeviceEventCallback]UnRegisterGameDeviceEventCallback ApiTypeEnum is %{public}d", apiTypeEnum);
     deviceEventCallback_ = nullptr;
 
-    DelayedSingleton<MultiModalInputMonitor>::GetInstance()->UnRegisterMonitorByUser();
+    DelayedSingleton<MultiModalDeviceListener>::GetInstance()->UnregisterDevListenerByUser();
 }
 
 void DeviceEventCallback::OnDeviceEventCallback(const DeviceEvent &deviceEvent)

@@ -14,7 +14,7 @@
  */
 
 #include <input_manager.h>
-#include "multi_modal_input_monitor.h"
+#include "multi_modal_device_listener.h"
 #include "input_device_listener.h"
 #include "gamecontroller_log.h"
 
@@ -25,31 +25,31 @@ namespace {
 const char* DEVICE_LISTENER_TYPE = "change";
 }
 
-MultiModalInputMonitor::MultiModalInputMonitor()
+MultiModalDeviceListener::MultiModalDeviceListener()
 {
     inputDeviceListener_ = std::make_shared<InputDeviceListener>();
 }
 
-MultiModalInputMonitor::~MultiModalInputMonitor()
+MultiModalDeviceListener::~MultiModalDeviceListener()
 {
     inputDeviceListener_ = nullptr;
 }
 
-bool MultiModalInputMonitor::RegisterMonitorByUser()
+bool MultiModalDeviceListener::RegisterDevListenerByUser()
 {
-    std::lock_guard<std::mutex> lock(monitorMute_);
+    std::lock_guard<std::mutex> lock(registerMutex_);
     isRegisterByUser_ = true;
-    return RegisterMonitor();
+    return RegisterDevListener();
 }
 
-void MultiModalInputMonitor::RegisterMonitorBySystem()
+void MultiModalDeviceListener::RegisterDevListenerBySystem()
 {
-    std::lock_guard<std::mutex> lock(monitorMute_);
+    std::lock_guard<std::mutex> lock(registerMutex_);
     isRegisterBySystem_ = true;
-    RegisterMonitor();
+    RegisterDevListener();
 }
 
-bool MultiModalInputMonitor::RegisterMonitor()
+bool MultiModalDeviceListener::RegisterDevListener()
 {
     if (registerDeviceResult_) {
         return true;
@@ -65,21 +65,21 @@ bool MultiModalInputMonitor::RegisterMonitor()
     return true;
 }
 
-void MultiModalInputMonitor::UnRegisterMonitorByUser()
+void MultiModalDeviceListener::UnregisterDevListenerByUser()
 {
-    std::lock_guard<std::mutex> lock(monitorMute_);
+    std::lock_guard<std::mutex> lock(registerMutex_);
     isRegisterByUser_ = false;
-    UnRegisterMonitor();
+    UnregisterDevListener();
 }
 
-void MultiModalInputMonitor::UnRegisterMonitorBySystem()
+void MultiModalDeviceListener::UnregisterDevListenerBySystem()
 {
-    std::lock_guard<std::mutex> lock(monitorMute_);
+    std::lock_guard<std::mutex> lock(registerMutex_);
     isRegisterBySystem_ = false;
-    UnRegisterMonitor();
+    UnregisterDevListener();
 }
 
-void MultiModalInputMonitor::UnRegisterMonitor()
+void MultiModalDeviceListener::UnregisterDevListener()
 {
     if (!registerDeviceResult_) {
         return;

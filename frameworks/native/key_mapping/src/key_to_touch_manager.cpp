@@ -108,7 +108,7 @@ bool KeyToTouchManager::DispatchKeyEvent(const std::shared_ptr<MMI::KeyEvent> &k
         return IsDispatchToPluginMode(keyEvent);
     }
     int32_t keyCode = keyEvent->GetKeyCode();
-    if (allMonitorKeys_.find(keyCode) == allMonitorKeys_.end()) {
+    if (allMappedKeys_.find(keyCode) == allMappedKeys_.end()) {
         return IsDispatchToPluginMode(keyEvent);
     }
 
@@ -118,12 +118,12 @@ bool KeyToTouchManager::DispatchKeyEvent(const std::shared_ptr<MMI::KeyEvent> &k
         // 閹舵ê褰擯C閻ㄥ嫯娅勯幏鐔兼暛閻╂ü绗夐柅鍌氭値閻溾晜鐖堕幋?
         return IsDispatchToPluginMode(keyEvent);
     }
-    std::unordered_set<DeviceTypeEnum> deviceTypeSet = allMonitorKeys_[keyCode];
+    std::unordered_set<DeviceTypeEnum> deviceTypeSet = allMappedKeys_[keyCode];
     DeviceTypeEnum deviceType;
     if (deviceInfo.deviceType == UNKNOWN) {
         /*
          * When the device type is unknown,
-         * if keyboard keys are being monitored, handle them as keyboard inputs.
+         * if keyboard keys have mappings configured, handle them as keyboard inputs.
          */
         if (deviceTypeSet.find(GAME_KEY_BOARD) != deviceTypeSet.end()) {
             deviceType = GAME_KEY_BOARD;
@@ -175,7 +175,7 @@ bool KeyToTouchManager::DispatchPointerEvent(const std::shared_ptr<MMI::PointerE
     }
 
     std::lock_guard<ffrt::mutex> lock(checkMutex_);
-    if (IsCanEnableKeyMapping() && isMonitorMouse_ && DeviceIsSupportKeyMapping(GAME_KEY_BOARD)) {
+    if (IsCanEnableKeyMapping() && isMouseMapped_ && DeviceIsSupportKeyMapping(GAME_KEY_BOARD)) {
         handleQueue_->submit([pointerEvent, this] {
             HandlePointerEvent(pointerEvent, GAME_MOUSE);
         });
@@ -251,7 +251,7 @@ void KeyToTouchManager::HandleKeyEvent(const std::shared_ptr<MMI::KeyEvent> &key
 void KeyToTouchManager::HandlePointerEvent(const std::shared_ptr<MMI::PointerEvent> &pointerEvent,
                                            const DeviceTypeEnum &deviceType)
 {
-    if (!isEnableKeyMapping_ || !isMonitorMouse_ || gcKeyboardContext_ == nullptr) {
+    if (!isEnableKeyMapping_ || !isMouseMapped_ || gcKeyboardContext_ == nullptr) {
         DelayedSingleton<PluginCallbackManager>::GetInstance()->SendInputEvent(bundleName_, pointerEvent, false);
         return;
     }
@@ -279,7 +279,7 @@ void KeyToTouchManager::HandleTemplateConfig(const DeviceTypeEnum &deviceType,
     } else if (deviceType == GAME_PAD) {
         InitGpInputToTouchContext(mappingInfos);
     }
-    ResetMonitor();
+    ResetMappedKeys();
 }
 
 void KeyToTouchManager::HandleWindowInfo(const WindowInfoEntity &windowInfoEntity)
@@ -406,51 +406,51 @@ void KeyToTouchManager::ReleaseContext(const std::shared_ptr<InputToTouchContext
     }
 }
 
-void KeyToTouchManager::ResetMonitor()
+void KeyToTouchManager::ResetMappedKeys()
 {
     std::lock_guard<ffrt::mutex> lock(checkMutex_);
-    allMonitorKeys_.clear();
-    isMonitorMouse_ = false;
-    ResetAllMonitorKeysAndMouseMonitor(gcKeyboardContext_);
-    ResetAllMonitorKeysAndMouseMonitor(hoverTouchPadContext_);
-    ResetAllMonitorKeysAndMouseMonitor(gamePadContext_);
+    allMappedKeys_.clear();
+    isMouseMapped_ = false;
+    AddMappedKeysFromContext(gcKeyboardContext_);
+    AddMappedKeysFromContext(hoverTouchPadContext_);
+    AddMappedKeysFromContext(gamePadContext_);
 }
 
-void KeyToTouchManager::ResetAllMonitorKeysAndMouseMonitor(const std::shared_ptr<InputToTouchContext> &context)
+void KeyToTouchManager::AddMappedKeysFromContext(const std::shared_ptr<InputToTouchContext> &context)
 {
     if (context == nullptr) {
         return;
     }
 
-    if (context->isMonitorMouse) {
-        isMonitorMouse_ = true;
+    if (context->isMouseMapped) {
+        isMouseMapped_ = true;
     }
-    AddToMonitorKeys(context->deviceType, context->singleKeyMappings);
-    AddToMonitorKeys(context->deviceType, context->mouseBtnKeyMappings);
+    AddToMappedKeys(context->deviceType, context->singleKeyMappings);
+    AddToMappedKeys(context->deviceType, context->mouseBtnKeyMappings);
     for (const auto &combinationKeyMapping: context->combinationKeyMappings) {
-        AddToMonitorKeys(context->deviceType, combinationKeyMapping.first);
+        AddToMappedKeys(context->deviceType, combinationKeyMapping.first);
     }
 }
 
-void KeyToTouchManager::AddToMonitorKeys(const DeviceTypeEnum &deviceType,
+void KeyToTouchManager::AddToMappedKeys(const DeviceTypeEnum &deviceType,
                                          const std::unordered_map<int32_t, KeyToTouchMappingInfo> &keyMap)
 {
     for (const auto &pair: keyMap) {
-        AddToMonitorKeys(deviceType, pair.first);
+        AddToMappedKeys(deviceType, pair.first);
     }
 }
 
-void KeyToTouchManager::AddToMonitorKeys(const DeviceTypeEnum &deviceType,
+void KeyToTouchManager::AddToMappedKeys(const DeviceTypeEnum &deviceType,
                                          const int32_t &keyCode)
 {
-    if (allMonitorKeys_.find(keyCode) == allMonitorKeys_.end()) {
+    if (allMappedKeys_.find(keyCode) == allMappedKeys_.end()) {
         std::unordered_set<DeviceTypeEnum> deviceTypeSet;
         deviceTypeSet.insert(deviceType);
-        allMonitorKeys_[keyCode] = deviceTypeSet;
+        allMappedKeys_[keyCode] = deviceTypeSet;
     } else {
-        std::unordered_set<DeviceTypeEnum> deviceTypeSet = allMonitorKeys_[keyCode];
+        std::unordered_set<DeviceTypeEnum> deviceTypeSet = allMappedKeys_[keyCode];
         deviceTypeSet.insert(deviceType);
-        allMonitorKeys_[keyCode] = deviceTypeSet;
+        allMappedKeys_[keyCode] = deviceTypeSet;
     }
 }
 
@@ -874,8 +874,8 @@ void KeyToTouchManager::ClearGameKeyMapping()
     HILOGI("do ClearGameKeyMapping. the currentBundleName is [%{public}s]", bundleName_.c_str());
     isSupportKeyMapping_ = false;
     supportDeviceTypeSet_.clear();
-    allMonitorKeys_.clear();
-    isMonitorMouse_ = false;
+    allMappedKeys_.clear();
+    isMouseMapped_ = false;
     windowInfoEntity_ = WindowInfoEntity{};
     isEnableKeyMapping_ = true;
     bundleName_ = "";

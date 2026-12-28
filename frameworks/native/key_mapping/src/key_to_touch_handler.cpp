@@ -374,15 +374,15 @@ InputToTouchContext::InputToTouchContext(const DeviceTypeEnum &type,
             || mappingInfo.mappingType == MOUSE_OBSERVATION_TO_TOUCH
             || mappingInfo.mappingType == MOUSE_RIGHT_KEY_CLICK_TO_TOUCH) {
             mouseBtnKeyMappings[MOUSE_RIGHT_BUTTON_KEYCODE] = mappingInfo;
-            isMonitorMouse = true;
+            isMouseMapped = true;
         } else if (mappingInfo.mappingType == MOUSE_LEFT_FIRE_TO_TOUCH) {
             mouseBtnKeyMappings[MOUSE_LEFT_BUTTON_KEYCODE] = mappingInfo;
-            isMonitorMouse = true;
+            isMouseMapped = true;
         } else if (mappingInfo.mappingType == SKILL_KEY_TO_TOUCH
             || mappingInfo.mappingType == CROSSHAIR_KEY_TO_TOUCH
             || mappingInfo.mappingType == OBSERVATION_KEY_TO_TOUCH) {
             singleKeyMappings[mappingInfo.keyCode] = mappingInfo;
-            isMonitorMouse = true;
+            isMouseMapped = true;
         } else if (IsGamePadMapping(mappingInfo)) {
             // handled by IsGamePadMapping
         } else if (mappingInfo.mappingType == SINGE_KEY_TO_TOUCH

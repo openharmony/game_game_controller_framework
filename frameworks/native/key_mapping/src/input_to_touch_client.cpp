@@ -21,7 +21,7 @@
 #include <dlfcn.h>
 #include "input_to_touch_client.h"
 #include "gamecontroller_log.h"
-#include "multi_modal_input_monitor.h"
+#include "multi_modal_device_listener.h"
 #include "key_mapping_service.h"
 #include "key_mapping_handle.h"
 #include "bundle_manager.h"
@@ -77,11 +77,11 @@ void InputToTouchClient::DoAsyncTask()
     HILOGI("The app supports input-to-touch feature.");
     DelayedSingleton<KeyMappingHandle>::GetInstance()->SetSupportKeyMapping(true);
 
-    // Start Multi-Modal-Input Monitor
-    StartInputMonitor();
+    // Initialize the input-to-touch environment.
+    InitInputToTouch();
 
-    // Start public event monitor.
-    StartPublicEventMonitor();
+    // Subscribe to the common events published by the game controller SA.
+    SubscribeCommonEvent();
 }
 
 bool InputToTouchClient::IsCommonApp()
@@ -101,7 +101,7 @@ bool InputToTouchClient::IsSupportKeyMapping()
                                                                                        g_bundleInfo.version);
 }
 
-void InputToTouchClient::StartInputMonitor()
+void InputToTouchClient::InitInputToTouch()
 {
     bool isTv = OHOS::system::GetDeviceType() == TV_DEVICE_TYPE;
     DelayedSingleton<PointerManager>::GetInstance()->SetIsTvDevice(isTv);
@@ -113,12 +113,12 @@ void InputToTouchClient::StartInputMonitor()
     }
     DelayedSingleton<PluginCallbackManager>::GetInstance()->SetPluginMode(g_isPluginMode);
     DelayedSingleton<DeviceInfoService>::GetInstance()->SetIsFoldPc();
-    DelayedSingleton<MultiModalInputMonitor>::GetInstance()->RegisterMonitorBySystem();
+    DelayedSingleton<MultiModalDeviceListener>::GetInstance()->RegisterDevListenerBySystem();
     DelayedSingleton<MultiModalInputMgtService>::GetInstance()->GetAllDeviceInfosWhenRegisterDeviceMonitor();
     DelayedSingleton<KeyToTouchManager>::GetInstance()->CheckPointerSendInterval();
 }
 
-void InputToTouchClient::StartPublicEventMonitor()
+void InputToTouchClient::SubscribeCommonEvent()
 {
     SubscribeGameControllerSaEvent();
 }
@@ -226,8 +226,8 @@ void InputToTouchClient::StartPluginMode()
     }
     DelayedSingleton<KeyMappingHandle>::GetInstance()->SetSupportKeyMapping(true);
     g_isPluginMode = true;
-    StartInputMonitor();
-    StartPublicEventMonitor();
+    InitInputToTouch();
+    SubscribeCommonEvent();
 }
 
 }

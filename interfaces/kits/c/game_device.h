@@ -58,7 +58,7 @@ typedef struct GameDevice_AllDeviceInfos GameDevice_AllDeviceInfos;
 GameController_ErrorCode OH_GameDevice_GetAllDeviceInfos(GameDevice_AllDeviceInfos** allDeviceInfos);
 
 /**
- * @brief Registers a monitor for the game device.
+ * @brief Registers a monitor for the online and offline events of the game device.
  * @param deviceMonitorCallback Callback function, which is {@link GameDevice_DeviceMonitorCallback}.
  * The value cannot be null. Otherwise, an error code is returned.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
@@ -69,7 +69,7 @@ GameController_ErrorCode OH_GameDevice_RegisterDeviceMonitor(
     GameDevice_DeviceMonitorCallback deviceMonitorCallback);
 
 /**
- * @brief Unregisters the monitor for the game device.
+ * @brief Unregisters the monitor for the online and offline events of the game device.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
  * @since 21
  */

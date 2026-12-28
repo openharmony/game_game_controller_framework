@@ -78,7 +78,7 @@ ohos_static_library("gamecontroller_framework_static_test") {
     "${game_controller_framework_innerkits_path}/multi_modal_input/src/game_device_client.cpp",
     "${game_controller_framework_innerkits_path}/multi_modal_input/src/input_device_listener.cpp",
     "${game_controller_framework_innerkits_path}/multi_modal_input/src/multi_modal_input_mgt_service.cpp",
-    "${game_controller_framework_innerkits_path}/multi_modal_input/src/multi_modal_input_monitor.cpp",
+    "${game_controller_framework_innerkits_path}/multi_modal_input/src/multi_modal_device_listener.cpp",
     "${game_controller_framework_innerkits_path}/plugin/src/plugin_callback_manager.cpp",
     "${game_controller_framework_innerkits_path}/plugin/src/plugin_client.cpp",
     "${game_controller_framework_innerkits_path}/plugin/src/plugin_manager.cpp",

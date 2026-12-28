@@ -42,7 +42,7 @@ extern "C" {
 #endif
 
 /**
- * @brief Registers a monitor for the left shoulder.
+ * @brief Registers a monitor for the input events of the left shoulder button.
  * @param inputMonitorCallback Callback function, which is {@link GamePad_ButtonInputMonitorCallback}.
  * The value cannot be null. Otherwise, an error code is returned.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
@@ -53,14 +53,14 @@ GameController_ErrorCode OH_GamePad_LeftShoulder_RegisterButtonInputMonitor(
     GamePad_ButtonInputMonitorCallback inputMonitorCallback);
 
 /**
- * @brief Unregisters the monitor for the left shoulder.
+ * @brief Unregisters the monitor for the input events of the left shoulder button.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
  * @since 21
  */
 GameController_ErrorCode OH_GamePad_LeftShoulder_UnregisterButtonInputMonitor(void);
 
 /**
- * @brief Registers a monitor for the right shoulder.
+ * @brief Registers a monitor for the input events of the right shoulder button.
  * @param inputMonitorCallback Callback function, which is {@link GamePad_ButtonInputMonitorCallback}.
  * The value cannot be null. Otherwise, an error code is returned.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
@@ -71,14 +71,14 @@ GameController_ErrorCode OH_GamePad_RightShoulder_RegisterButtonInputMonitor(
     GamePad_ButtonInputMonitorCallback inputMonitorCallback);
 
 /**
- * @brief Unregisters the monitor for the right shoulder.
+ * @brief Unregisters the monitor for the input events of the right shoulder button.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
  * @since 21
  */
 GameController_ErrorCode OH_GamePad_RightShoulder_UnregisterButtonInputMonitor(void);
 
 /**
- * @brief Registers a monitor for the left trigger.
+ * @brief Registers a monitor for the input events of the left trigger button.
  * @param inputMonitorCallback Callback function, which is {@link GamePad_ButtonInputMonitorCallback}.
  * The value cannot be null. Otherwise, an error code is returned.
  * @return {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
@@ -89,7 +89,7 @@ GameController_ErrorCode OH_GamePad_LeftTrigger_RegisterButtonInputMonitor(
     GamePad_ButtonInputMonitorCallback inputMonitorCallback);
 
 /**
- * @brief Unregisters the monitor for the left trigger.
+ * @brief Unregisters the monitor for the input events of the left trigger button.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
  * @since 21
  */
@@ -114,7 +114,7 @@ GameController_ErrorCode OH_GamePad_LeftTrigger_RegisterAxisInputMonitor(
 GameController_ErrorCode OH_GamePad_LeftTrigger_UnregisterAxisInputMonitor(void);
 
 /**
- * @brief Registers a monitor for the right trigger.
+ * @brief Registers a monitor for the input events of the right trigger button.
  * @param inputMonitorCallback Callback function, which is {@link GamePad_ButtonInputMonitorCallback}.
  *  * The value cannot be null. Otherwise, an error code is returned.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
@@ -125,7 +125,7 @@ GameController_ErrorCode OH_GamePad_RightTrigger_RegisterButtonInputMonitor(
     GamePad_ButtonInputMonitorCallback inputMonitorCallback);
 
 /**
- * @brief Unregisters the monitor for the right trigger.
+ * @brief Unregisters the monitor for the input events of the right trigger button.
  * @return Returns {@link GAME_CONTROLLER_SUCCESS} if the operation is successful.
  * @since 21
  */
