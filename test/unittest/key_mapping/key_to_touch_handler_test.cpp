@@ -759,7 +759,7 @@ HWTEST_F(InputToTouchContextTest, InputToTouchContext_Constructor_001, TestSize.
     ASSERT_FALSE(context == nullptr);
     ASSERT_EQ(context->singleKeyMappings.size(), 1);
     ASSERT_TRUE(context->singleKeyMappings.find(KEY_CODE_A) != context->singleKeyMappings.end());
-    ASSERT_FALSE(context->isMonitorMouse);
+    ASSERT_FALSE(context->isMouseMapped);
 }
 
 /**
@@ -779,7 +779,7 @@ HWTEST_F(InputToTouchContextTest, InputToTouchContext_Constructor_002, TestSize.
     ASSERT_FALSE(context == nullptr);
     ASSERT_EQ(context->combinationKeyMappings.size(), 1);
     ASSERT_TRUE(context->combinationKeyMappings.find(KEY_CODE_B) != context->combinationKeyMappings.end());
-    ASSERT_FALSE(context->isMonitorMouse);
+    ASSERT_FALSE(context->isMouseMapped);
 }
 
 /**
@@ -799,7 +799,7 @@ HWTEST_F(InputToTouchContextTest, InputToTouchContext_Constructor_003, TestSize.
     ASSERT_FALSE(context == nullptr);
     ASSERT_EQ(context->singleKeyMappings.size(), 4);
     ASSERT_TRUE(context->singleKeyMappings.find(KEY_CODE_A) != context->singleKeyMappings.end());
-    ASSERT_FALSE(context->isMonitorMouse);
+    ASSERT_FALSE(context->isMouseMapped);
 }
 
 /**
@@ -819,7 +819,7 @@ HWTEST_F(InputToTouchContextTest, InputToTouchContext_Constructor_004, TestSize.
     ASSERT_FALSE(context == nullptr);
     ASSERT_EQ(context->mouseBtnKeyMappings.size(), 1);
     ASSERT_TRUE(context->mouseBtnKeyMappings.find(MOUSE_RIGHT_BUTTON_KEYCODE) != context->mouseBtnKeyMappings.end());
-    ASSERT_TRUE(context->isMonitorMouse);
+    ASSERT_TRUE(context->isMouseMapped);
 }
 
 /**
@@ -839,7 +839,7 @@ HWTEST_F(InputToTouchContextTest, InputToTouchContext_Constructor_005, TestSize.
     ASSERT_FALSE(context == nullptr);
     ASSERT_EQ(context->mouseBtnKeyMappings.size(), 1);
     ASSERT_TRUE(context->mouseBtnKeyMappings.find(MOUSE_LEFT_BUTTON_KEYCODE) != context->mouseBtnKeyMappings.end());
-    ASSERT_TRUE(context->isMonitorMouse);
+    ASSERT_TRUE(context->isMouseMapped);
 }
 
 /**
@@ -859,7 +859,7 @@ HWTEST_F(InputToTouchContextTest, InputToTouchContext_Constructor_006, TestSize.
     ASSERT_FALSE(context == nullptr);
     ASSERT_EQ(context->singleKeyMappings.size(), 1);
     ASSERT_TRUE(context->singleKeyMappings.find(KEY_CODE_A) != context->singleKeyMappings.end());
-    ASSERT_TRUE(context->isMonitorMouse);
+    ASSERT_TRUE(context->isMouseMapped);
 }
 
 /**
@@ -879,7 +879,7 @@ HWTEST_F(InputToTouchContextTest, InputToTouchContext_Constructor_007, TestSize.
     ASSERT_FALSE(context == nullptr);
     ASSERT_EQ(context->singleKeyMappings.size(), 1);
     ASSERT_TRUE(context->singleKeyMappings.find(KEY_CODE_A) != context->singleKeyMappings.end());
-    ASSERT_TRUE(context->isMonitorMouse);
+    ASSERT_TRUE(context->isMouseMapped);
 }
 
 /**
@@ -899,7 +899,7 @@ HWTEST_F(InputToTouchContextTest, InputToTouchContext_Constructor_008, TestSize.
     ASSERT_FALSE(context == nullptr);
     ASSERT_EQ(context->singleKeyMappings.size(), 1);
     ASSERT_TRUE(context->singleKeyMappings.find(KEY_CODE_A) != context->singleKeyMappings.end());
-    ASSERT_TRUE(context->isMonitorMouse);
+    ASSERT_TRUE(context->isMouseMapped);
 }
 
 /**

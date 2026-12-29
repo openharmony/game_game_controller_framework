@@ -58,9 +58,16 @@ private:
 
     static bool IsSupportKeyMapping();
 
-    static void StartInputMonitor();
+    /**
+     * Initialize the input-to-touch environment, including window information
+     * and the device online/offline listener.
+     */
+    static void InitInputToTouch();
 
-    static void StartPublicEventMonitor();
+    /**
+     * Subscribe to the common events published by the game controller SA.
+     */
+    static void SubscribeCommonEvent();
 
     static void SubscribeGameControllerSaEvent();
 

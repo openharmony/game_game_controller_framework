@@ -132,15 +132,32 @@ private:
 
     void ReleaseContext(const std::shared_ptr<InputToTouchContext> &inputToTouchContext);
 
-    void ResetMonitor();
+    /**
+     * Clear and rebuild the mapped key set from all contexts.
+     */
+    void ResetMappedKeys();
 
-    void ResetAllMonitorKeysAndMouseMonitor(const std::shared_ptr<InputToTouchContext> &context);
+    /**
+     * Add the mapped keys of the context to the mapped key set.
+     * @param context input-to-touch context
+     */
+    void AddMappedKeysFromContext(const std::shared_ptr<InputToTouchContext> &context);
 
-    void AddToMonitorKeys(const DeviceTypeEnum &deviceType,
-                          const std::unordered_map<int32_t, KeyToTouchMappingInfo> &keyMap);
+    /**
+     * Add a key with mappings to the mapped key set.
+     * @param deviceType device type of the mapped key
+     * @param keyMap key mappings
+     */
+    void AddToMappedKeys(const DeviceTypeEnum &deviceType,
+                         const std::unordered_map<int32_t, KeyToTouchMappingInfo> &keyMap);
 
-    void AddToMonitorKeys(const DeviceTypeEnum &deviceType,
-                          const int32_t &keyCode);
+    /**
+     * Add a key with mappings to the mapped key set.
+     * @param deviceType device type of the mapped key
+     * @param keyCode key code
+     */
+    void AddToMappedKeys(const DeviceTypeEnum &deviceType,
+                         const int32_t &keyCode);
 
     bool IsHandleMouseMove(std::shared_ptr<InputToTouchContext> &context,
                            const std::shared_ptr<MMI::PointerEvent> &pointerEvent);
@@ -174,8 +191,18 @@ private:
     std::shared_ptr<InputToTouchContext> gcKeyboardContext_{nullptr};
     std::shared_ptr<InputToTouchContext> hoverTouchPadContext_{nullptr};
     std::shared_ptr<InputToTouchContext> gamePadContext_{nullptr};
-    std::unordered_map<int32_t, std::unordered_set<DeviceTypeEnum>> allMonitorKeys_;
-    bool isMonitorMouse_{false};
+    /**
+     * Keys with mappings configured for each device type.
+     * The key is the key code, and the value is the device types
+     * for which the key has a key-to-touch mapping.
+     */
+    std::unordered_map<int32_t, std::unordered_set<DeviceTypeEnum>> allMappedKeys_;
+
+    /**
+     * Indicates that mouse buttons are configured in key-to-touch mappings
+     * and mouse input needs to be converted to touch.
+     */
+    bool isMouseMapped_{false};
     WindowInfoEntity windowInfoEntity_;
     bool isEnableKeyMapping_{true};std::string bundleName_;
     bool isPluginMode_{false};

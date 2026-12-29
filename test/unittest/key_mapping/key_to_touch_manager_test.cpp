@@ -112,14 +112,14 @@ void KeyToTouchManagerTest::SetUp()
     multiModalInputMgtServiceMock_ = std::make_shared<MultiModalInputMgtServiceMock>();
     MultiModalInputMgtService::instance_ = multiModalInputMgtServiceMock_;
     handler_ = std::make_shared<KeyToTouchManager>();
-    handler_->allMonitorKeys_[KEY_CODE_UP].insert(DeviceTypeEnum::GAME_KEY_BOARD);
+    handler_->allMappedKeys_[KEY_CODE_UP].insert(DeviceTypeEnum::GAME_KEY_BOARD);
 
     SetKeyEvent();
     SetPointerEvent();
     SetDeviceInfo();
 
     handler_->isSupportKeyMapping_ = true;
-    handler_->isMonitorMouse_ = true;
+    handler_->isMouseMapped_ = true;
     handler_->windowInfoEntity_.isFullScreen = true;
     handler_->isEnableKeyMapping_ = true;
 }
@@ -168,8 +168,8 @@ void KeyToTouchManagerTest::CheckCombinationKey(const DeviceTypeEnum &deviceType
     ASSERT_EQ(context->combinationKeyMappings[1].size(), 1);
     ASSERT_TRUE(context->combinationKeyMappings[1].find(0) != context->combinationKeyMappings[1].end());
     ASSERT_EQ(context->combinationKeyMappings[1][0].mappingType, MappingTypeEnum::COMBINATION_KEY_TO_TOUCH);
-    ASSERT_FALSE(handler_->isMonitorMouse_);
-    ASSERT_TRUE(handler_->allMonitorKeys_[1].find(deviceType) != handler_->allMonitorKeys_[1].end());
+    ASSERT_FALSE(handler_->isMouseMapped_);
+    ASSERT_TRUE(handler_->allMappedKeys_[1].find(deviceType) != handler_->allMappedKeys_[1].end());
 }
 
 void KeyToTouchManagerTest::CheckDpadKeyAndKeyBoardObservation(const DeviceTypeEnum &deviceType,
@@ -193,15 +193,15 @@ void KeyToTouchManagerTest::CheckDpadKeyAndKeyBoardObservation(const DeviceTypeE
     ASSERT_EQ(context->singleKeyMappings[KEY_CODE_LEFT].mappingType, type);
     ASSERT_TRUE(context->singleKeyMappings.find(KEY_CODE_RIGHT) != context->singleKeyMappings.end());
     ASSERT_EQ(context->singleKeyMappings[KEY_CODE_RIGHT].mappingType, type);
-    ASSERT_FALSE(handler_->isMonitorMouse_);
+    ASSERT_FALSE(handler_->isMouseMapped_);
     ASSERT_TRUE(
-        handler_->allMonitorKeys_[KEY_CODE_UP].find(deviceType) != handler_->allMonitorKeys_[KEY_CODE_UP].end());
+        handler_->allMappedKeys_[KEY_CODE_UP].find(deviceType) != handler_->allMappedKeys_[KEY_CODE_UP].end());
     ASSERT_TRUE(
-        handler_->allMonitorKeys_[KEY_CODE_DOWN].find(deviceType) != handler_->allMonitorKeys_[KEY_CODE_DOWN].end());
+        handler_->allMappedKeys_[KEY_CODE_DOWN].find(deviceType) != handler_->allMappedKeys_[KEY_CODE_DOWN].end());
     ASSERT_TRUE(
-        handler_->allMonitorKeys_[KEY_CODE_LEFT].find(deviceType) != handler_->allMonitorKeys_[KEY_CODE_LEFT].end());
+        handler_->allMappedKeys_[KEY_CODE_LEFT].find(deviceType) != handler_->allMappedKeys_[KEY_CODE_LEFT].end());
     ASSERT_TRUE(
-        handler_->allMonitorKeys_[KEY_CODE_RIGHT].find(deviceType) != handler_->allMonitorKeys_[KEY_CODE_RIGHT].end());
+        handler_->allMappedKeys_[KEY_CODE_RIGHT].find(deviceType) != handler_->allMappedKeys_[KEY_CODE_RIGHT].end());
 }
 
 void KeyToTouchManagerTest::CheckMouseRightAndLeftButton(const DeviceTypeEnum &deviceType, const MappingTypeEnum &type)
@@ -221,10 +221,10 @@ void KeyToTouchManagerTest::CheckMouseRightAndLeftButton(const DeviceTypeEnum &d
     ASSERT_TRUE(context->mouseBtnKeyMappings.find(keyCode) != context->mouseBtnKeyMappings.end());
     ASSERT_EQ(context->mouseBtnKeyMappings[keyCode].mappingType, type);
 
-    ASSERT_TRUE(context->isMonitorMouse);
-    ASSERT_TRUE(handler_->isMonitorMouse_);
+    ASSERT_TRUE(context->isMouseMapped);
+    ASSERT_TRUE(handler_->isMouseMapped_);
 
-    ASSERT_TRUE(handler_->allMonitorKeys_[keyCode].find(deviceType) != handler_->allMonitorKeys_[keyCode].end());
+    ASSERT_TRUE(handler_->allMappedKeys_[keyCode].find(deviceType) != handler_->allMappedKeys_[keyCode].end());
 }
 
 void KeyToTouchManagerTest::CheckSingleKeyAndMouse(const DeviceTypeEnum &deviceType, const MappingTypeEnum &type)
@@ -242,13 +242,13 @@ void KeyToTouchManagerTest::CheckSingleKeyAndMouse(const DeviceTypeEnum &deviceT
     ASSERT_TRUE(context->singleKeyMappings.find(0) != context->singleKeyMappings.end());
     ASSERT_EQ(context->singleKeyMappings[0].mappingType, type);
     if (type != MappingTypeEnum::SINGE_KEY_TO_TOUCH) {
-        ASSERT_TRUE(context->isMonitorMouse);
-        ASSERT_TRUE(handler_->isMonitorMouse_);
+        ASSERT_TRUE(context->isMouseMapped);
+        ASSERT_TRUE(handler_->isMouseMapped_);
     } else {
-        ASSERT_FALSE(context->isMonitorMouse);
-        ASSERT_FALSE(handler_->isMonitorMouse_);
+        ASSERT_FALSE(context->isMouseMapped);
+        ASSERT_FALSE(handler_->isMouseMapped_);
     }
-    ASSERT_TRUE(handler_->allMonitorKeys_[0].find(deviceType) != handler_->allMonitorKeys_[0].end());
+    ASSERT_TRUE(handler_->allMappedKeys_[0].find(deviceType) != handler_->allMappedKeys_[0].end());
 }
 
 void KeyToTouchManagerTest::CheckWindowInfo(const WindowInfoEntity &windowLeft, const WindowInfoEntity &windowRight)
@@ -453,7 +453,7 @@ HWTEST_F(KeyToTouchManagerTest, DispatchKeyEvent_002, TestSize.Level0)
 
 /**
  * @tc.name: DispatchKeyEvent_003
- * @tc.desc: when keycode is not in allMonitorKeys_, DispatchKeyEvent_ return false
+ * @tc.desc: when keycode is not in allMappedKeys_, DispatchKeyEvent_ return false
  * @tc.type: FUNC
  * @tc.require: issueNumber
  */
@@ -462,8 +462,8 @@ HWTEST_F(KeyToTouchManagerTest, DispatchKeyEvent_003, TestSize.Level0)
     EXPECT_CALL(*(multiModalInputMgtServiceMock_.get()), GetDeviceInfo(keyEvent_->GetDeviceId())).WillOnce(
         Return(deviceInfo_));
     ASSERT_TRUE(handler_->DispatchKeyEvent(keyEvent_));
-    handler_->allMonitorKeys_.clear();
-    handler_->allMonitorKeys_[KEY_CODE_DOWN].insert(DeviceTypeEnum::GAME_KEY_BOARD);
+    handler_->allMappedKeys_.clear();
+    handler_->allMappedKeys_[KEY_CODE_DOWN].insert(DeviceTypeEnum::GAME_KEY_BOARD);
     ASSERT_FALSE(handler_->DispatchKeyEvent(keyEvent_));
 }
 
@@ -499,7 +499,7 @@ HWTEST_F(KeyToTouchManagerTest, DispatchKeyEvent_005, TestSize.Level0)
     EXPECT_CALL(*(multiModalInputMgtServiceMock_.get()), GetDeviceInfo(keyEvent_->GetDeviceId())).WillOnce(
         Return(deviceInfo_));
     ASSERT_TRUE(handler_->DispatchKeyEvent(keyEvent_));
-    handler_->allMonitorKeys_[KEY_CODE_UP].clear();
+    handler_->allMappedKeys_[KEY_CODE_UP].clear();
     EXPECT_CALL(*(multiModalInputMgtServiceMock_.get()), GetDeviceInfo(keyEvent_->GetDeviceId())).WillOnce(
         Return(deviceInfo_));
     ASSERT_FALSE(handler_->DispatchKeyEvent(keyEvent_));
@@ -517,7 +517,7 @@ HWTEST_F(KeyToTouchManagerTest, DispatchKeyEvent_006, TestSize.Level0)
     EXPECT_CALL(*(multiModalInputMgtServiceMock_.get()), GetDeviceInfo(keyEvent_->GetDeviceId())).WillOnce(
         Return(deviceInfo_));
     ASSERT_TRUE(handler_->DispatchKeyEvent(keyEvent_));
-    handler_->allMonitorKeys_[KEY_CODE_UP].clear();
+    handler_->allMappedKeys_[KEY_CODE_UP].clear();
     EXPECT_CALL(*(multiModalInputMgtServiceMock_.get()), GetDeviceInfo(keyEvent_->GetDeviceId())).WillOnce(
         Return(deviceInfo_));
     ASSERT_FALSE(handler_->DispatchKeyEvent(keyEvent_));
@@ -559,14 +559,14 @@ HWTEST_F(KeyToTouchManagerTest, DispatchPointerEvent_002, TestSize.Level0)
 
 /**
  * @tc.name: DispatchPointerEvent_003
- * @tc.desc: when isMonitorMouse_ is false, DispatchPointerEvent function return false
+ * @tc.desc: when isMouseMapped_ is false, DispatchPointerEvent function return false
  * @tc.type: FUNC
  * @tc.require: issueNumber
  */
 HWTEST_F(KeyToTouchManagerTest, DispatchPointerEvent_003, TestSize.Level0)
 {
     ASSERT_TRUE(handler_->DispatchPointerEvent(pointerEvent_));
-    handler_->isMonitorMouse_ = false;
+    handler_->isMouseMapped_ = false;
     ASSERT_FALSE(handler_->DispatchPointerEvent(pointerEvent_));
 }
 

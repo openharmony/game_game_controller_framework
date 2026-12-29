@@ -168,7 +168,7 @@ ohos_shared_library("gamecontroller_fwk_client") {
     "multi_modal_input/src/game_device_client.cpp",
     "multi_modal_input/src/input_device_listener.cpp",
     "multi_modal_input/src/multi_modal_input_mgt_service.cpp",
-    "multi_modal_input/src/multi_modal_input_monitor.cpp",
+    "multi_modal_input/src/multi_modal_device_listener.cpp",
     "plugin/src/plugin_callback_manager.cpp",
     "plugin/src/plugin_client.cpp",
     "plugin/src/plugin_manager.cpp",

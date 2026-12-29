@@ -117,7 +117,12 @@ struct WindowInfoEntity {
  */
 struct InputToTouchContext {
     DeviceTypeEnum deviceType = UNKNOWN;
-    bool isMonitorMouse = false;
+
+    /**
+     * Indicates that mouse buttons are configured in key-to-touch mappings
+     * and mouse input needs to be converted to touch.
+     */
+    bool isMouseMapped = false;
     std::unordered_map<int32_t, KeyToTouchMappingInfo> singleKeyMappings;
     /** Thumbstick axis mappings (THUMB_STICK_WALKING/OBSERVATION/FPS), separate from key-based mappings */
     std::unordered_map<int32_t, KeyToTouchMappingInfo> axisMappings_;
